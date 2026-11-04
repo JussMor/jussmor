@@ -1,0 +1,271 @@
+{#- Data (timeline, professions, refs, cite) lives in ia-timeline.11tydata.js.
+    <aside class="notes"> = presenter notes, shown with the N key. -#}
+
+{# ── 1 · Cover ───────────────────────────────────────────── #}
+<section class="slide slide--center" data-hue="160" aria-label="Portada">
+	<div class="slide-inner">
+		<div class="orbit" aria-hidden="true">
+			<span style="--a:0deg">💬</span><span style="--a:72deg">🎨</span><span style="--a:144deg">🎬</span><span style="--a:216deg">🩺</span><span style="--a:288deg">💻</span>
+		</div>
+		<h1 class="pop" data-step style="--i:0">La IA ya cambió el trabajo.</h1>
+		<p class="mega gradient-text pop" data-step style="--i:2">¿Y tu carrera?</p>
+		<p class="hint" data-step style="--i:4"><kbd>→</kbd> avanzar · <kbd>N</kbd> notas · <kbd>F</kbd> pantalla completa</p>
+	</div>
+	<aside class="notes">Pregunta al grupo: ¿quién ya usó ChatGPT, Gemini o Claude para una tarea? Hoy no es una clase de historia: vamos a ver qué puede hacer la IA hoy y qué significa para la carrera que elijan.</aside>
+</section>
+
+{# ── 2 · Four years in one line ──────────────────────────── #}
+<section class="slide" data-hue="190" aria-label="Cuatro años que cambiaron todo">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>En solo 4 años</p>
+		<h2 data-step style="--i:1">De chatear a hacer el trabajo</h2>
+		<ol class="tl">
+			<li class="tl-line" aria-hidden="true"></li>
+			{%- for t in timeline %}
+			<li class="tl-item{% if loop.last %} tl-item--you{% endif %}" style="--i:{{ loop.index }}">
+				<span class="tl-dot">{{ t.icon }}</span>
+				<span class="tl-year">{{ t.year }}</span>
+				<strong>{{ t.title }}</strong>
+				<span class="tl-desc">{{ t.desc }} {% if t.refs.length %}{{ cite(t.refs) | safe }}{% endif %}</span>
+			</li>
+			{%- endfor %}
+		</ol>
+	</div>
+	<aside class="notes">Antes de 2022 la IA existía pero era invisible (recomendaciones, filtros de fotos). Con ChatGPT cualquiera pudo hablarle. Cada año sumó una capacidad: ver, hablar, razonar, crear video y ahora hacer tareas completas sola.</aside>
+</section>
+
+{# ── 2b · Neural networks ────────────────────────────────── #}
+<section class="slide" data-hue="175" aria-label="Cómo funciona por dentro: redes neuronales">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>Por dentro · Redes neuronales</p>
+		<h2 data-step style="--i:1">Neuronas que votan con números</h2>
+		<div class="nn">
+			<svg class="nn-svg" viewBox="-30 0 570 270" role="img" aria-label="Red neuronal: 3 entradas, 4 neuronas ocultas y 2 salidas que deciden si es gato o perro" data-step style="--i:2">
+				<g class="nn-cols" aria-hidden="true">
+					<text x="150" y="262">entrada</text><text x="290" y="262">capa oculta</text><text x="420" y="262">salida</text>
+				</g>
+				{%- for e in nn.edges %}
+				<line class="nn-edge nn-edge--{{ e.sign }}" x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}" stroke-width="{{ e.width }}"/>
+				<line class="nn-pulse nn-pulse--l{{ e.layer }}" x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}" pathLength="100"/>
+				{%- endfor %}
+				{%- for n in nn.neurons %}
+				<circle class="nn-node nn-node--l{{ n.layer }}" cx="{{ n.x }}" cy="{{ n.y }}" r="13"/>
+				{%- endfor %}
+				{%- for i in nn.inputs %}
+				<text class="nn-label" x="128" y="{{ i.y + 5 }}" text-anchor="end">{{ i.label }}</text>
+				{%- endfor %}
+				{%- for o in nn.outputs %}
+				<text class="nn-label nn-out{% if loop.first %} nn-out--win{% endif %}" x="442" y="{{ o.y + 5 }}">{{ o.label }}</text>
+				{%- endfor %}
+			</svg>
+			<div class="nn-math" data-step style="--i:3">
+				<h3>Una neurona por dentro</h3>
+				<p class="nn-formula">y = σ(w₁x₁ + w₂x₂ + w₃x₃ + b)</p>
+				<ol class="nn-steps">
+					<li style="--s:0"><span>x</span> = (1, 1, 0) <em>orejas sí, bigotes sí, ladra no</em></li>
+					<li style="--s:1"><span>w</span> = (0.8, 0.6, −0.9) <em>la importancia de cada dato</em></li>
+					<li style="--s:2"><span>Σ</span> = 0.8 + 0.6 + 0 − 0.5 = <b>{{ neuron.z }}</b></li>
+					<li style="--s:3"><span>σ</span>({{ neuron.z }}) ≈ <b class="accent">{{ neuron.y }}</b> → {{ neuron.pct }}% «gato»</li>
+				</ol>
+				<svg class="sig" viewBox="-4 -4 208 88" aria-hidden="true">
+					<line class="sig-axis" x1="0" y1="75" x2="200" y2="75"/><line class="sig-axis" x1="100" y1="0" x2="100" y2="80"/>
+					<path class="sig-curve" d="{{ sigmoidPath }}" pathLength="100"/>
+					<line class="sig-guide" x1="{{ neuron.dotX }}" y1="75" x2="{{ neuron.dotX }}" y2="{{ neuron.dotY }}"/>
+					<circle class="sig-dot" cx="{{ neuron.dotX }}" cy="{{ neuron.dotY }}" r="4.5"/>
+				</svg>
+			</div>
+		</div>
+		<p class="foot-cite" data-step style="--i:4"><b class="accent">Aprender</b> = ajustar los pesos <b>w</b> cada vez que se equivoca {{ cite("rosenblatt", "backprop") | safe }}. GPT-3 tiene 175 mil millones de pesos {{ cite("gpt3") | safe }}.</p>
+	</div>
+	<aside class="notes">Una neurona artificial es como un voto: recibe datos (x), cada dato tiene una importancia (w, el peso), los suma y la función σ convierte esa suma en un número entre 0 y 1, como un «qué tan seguro estoy». Aquí: orejas y bigotes suman a favor de gato, ladrar restaría. Una red conecta miles de estas neuronas en capas. Al principio los pesos son al azar; cuando la red se equivoca, se corrigen un poquito (eso es entrenar). ChatGPT o Claude son redes gigantes que hacen esto para predecir la siguiente palabra.</aside>
+</section>
+
+{# ── 3 · Context ─────────────────────────────────────────── #}
+<section class="slide" data-hue="140" aria-label="Contexto: la memoria de trabajo">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>1 · Manejo de contexto</p>
+		<h2 data-step style="--i:1">Cuánto puede «leer» a la vez</h2>
+		<div class="ctx">
+			<div class="ctx-grid" aria-hidden="true">
+				{%- for n in range(0, contextSquares) %}<i style="--n:{{ n }}"></i>{%- endfor %}
+			</div>
+			<div class="ctx-legend">
+				<p data-step style="--i:2"><span class="sq sq--first"></span><b>2023:</b> ~4 mil tokens ≈ 6 páginas {{ cite("gpt35") | safe }}</p>
+				<p data-step style="--i:3"><span class="sq"></span><b>2024:</b> <span class="accent" data-count="1000000">1,000,000</span> tokens ≈ 700 mil palabras {{ cite("gemini") | safe }}</p>
+				<p class="takeaway" data-step style="--i:4">De un ensayo a <b>todos tus libros del colegio</b> en una sola pregunta.</p>
+			</div>
+		</div>
+	</div>
+	<aside class="notes">El contexto es la «memoria de trabajo» de la IA: todo lo que puede tener en mente al responder. Un token es un pedazo de palabra. Cada cuadrito es lo que cabía en 2023; en 2024 caben unos 244. Por eso hoy le puedes pasar un libro, un video de una hora o un proyecto entero.</aside>
+</section>
+
+{# ── 4 · Chain of thought ────────────────────────────────── #}
+<section class="slide" data-hue="265" aria-label="Cadena de pensamiento">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>2 · Cadena de pensamiento</p>
+		<h2 data-step style="--i:1">Pensar antes de responder</h2>
+		<p class="question" data-step style="--i:2">Un lápiz y una goma cuestan <b>$1.10</b>. El lápiz cuesta <b>$1</b> más que la goma. ¿Cuánto cuesta la goma?</p>
+		<div class="cot">
+			<div class="cot-col cot-col--fast" data-step style="--i:3">
+				<h3>⚡ Respuesta impulsiva</h3>
+				<p class="cot-answer bad">$0.10 <span>✗</span></p>
+			</div>
+			<div class="cot-col cot-col--think" data-step style="--i:4">
+				<h3>🧠 Paso a paso</h3>
+				<ol class="cot-steps">
+					<li style="--s:0">goma = <b>x</b></li>
+					<li style="--s:1">lápiz = <b>x + 1</b></li>
+					<li style="--s:2">x + (x + 1) = 1.10</li>
+					<li style="--s:3">2x = 0.10 → x = 0.05</li>
+				</ol>
+				<p class="cot-answer good">$0.05 <span>✓</span></p>
+			</div>
+		</div>
+		<p class="foot-cite" data-step style="--i:5">Pedirle pasos mejora sus respuestas {{ cite("cot") | safe }}. Desde 2024 los modelos «piensan» solos antes de contestar {{ cite("o1") | safe }}.</p>
+	</div>
+	<aside class="notes">Pregunta primero al grupo y deja que respondan: casi todos dicen 10 centavos. La IA al principio también respondía impulsivamente. Descubrieron que si le pides «piensa paso a paso» acierta más. Hoy los modelos de razonamiento lo hacen solos: por eso a veces ves «Pensando…» antes de la respuesta.</aside>
+</section>
+
+{# ── 5 · Canvas ──────────────────────────────────────────── #}
+<section class="slide" data-hue="30" aria-label="Canvas: crear junto a la IA">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>3 · Canvas y artifacts</p>
+		<h2 data-step style="--i:1">No solo responde: construye contigo</h2>
+		<div class="canvas-demo" data-step style="--i:2">
+			<div class="cd-chat">
+				<p class="bubble bubble--me">Hazme una página web para mi banda 🎸</p>
+				<p class="bubble bubble--ai">¡Listo! Mírala a la derecha. ¿Le cambio los colores?</p>
+				<p class="bubble bubble--me">Ponle un botón de entradas</p>
+			</div>
+			<div class="cd-canvas" aria-hidden="true">
+				<div class="cd-bar"><i></i><i></i><i></i></div>
+				<div class="cd-hero"><b>LOS RUIDOSOS</b><span>Gira 2026</span></div>
+				<div class="cd-row"><i></i><i></i><i></i></div>
+				<div class="cd-btn">🎟️ Comprar entradas</div>
+			</div>
+		</div>
+		<p class="foot-cite" data-step style="--i:3">Documentos, código y apps que se editan en vivo al lado del chat {{ cite("artifacts", "canvas") | safe }}.</p>
+	</div>
+	<aside class="notes">En 2024 aparecieron los «artifacts» de Claude y el «canvas» de ChatGPT: un espacio al lado del chat donde la IA arma un documento, una presentación o una app, y tú la pides cambiar como si trabajaras con un compañero. Esta presentación también se hizo con ayuda de IA.</aside>
+</section>
+
+{# ── 6 · Images & video ──────────────────────────────────── #}
+<section class="slide" data-hue="330" aria-label="Imagen y video">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>4 · Imagen y video</p>
+		<h2 data-step style="--i:1">Escribes una frase, sale un video</h2>
+		<p class="prompt" data-step style="--i:2"><span class="prompt-label">Prompt</span><span data-type>Un perro surfeando al atardecer, cámara lenta 🌅</span></p>
+		<div class="film" aria-hidden="true">
+			{%- for f in range(0, 5) %}<span class="frame" style="--f:{{ f }}"><i>🐕</i></span>{%- endfor %}
+		</div>
+		<div class="chips">
+			<span class="chip" data-step style="--i:4"><b>2022</b> Imagen desde texto {{ cite("dalle2") | safe }}</span>
+			<span class="chip" data-step style="--i:5"><b>2024</b> Video realista {{ cite("sora") | safe }}</span>
+			<span class="chip" data-step style="--i:6"><b>2025</b> Video con sonido y diálogo {{ cite("veo3") | safe }}</span>
+		</div>
+	</div>
+	<aside class="notes">Primero fueron imágenes, luego video, y en 2025 video con sonido y voces. Los editores de video ya usan IA para subtítulos, quitar fondos o alargar una toma. Ojo: también sirve para crear videos falsos, así que verificar lo que vemos es una habilidad nueva.</aside>
+</section>
+
+{# ── 7 · Agents ──────────────────────────────────────────── #}
+<section class="slide" data-hue="200" aria-label="Agentes">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>5 · Agentes</p>
+		<h2 data-step style="--i:1">Le das una meta, no una pregunta</h2>
+		<div class="term" data-step style="--i:2">
+			<div class="term-bar"><i></i><i></i><i></i><span>agente</span></div>
+			<p class="term-cmd">› arregla el error del login y pruébalo</p>
+			<ol class="term-log">
+				<li style="--s:0">🔍 Leyendo 12 archivos…</li>
+				<li style="--s:1">✏️ Editando <code>login.js</code></li>
+				<li style="--s:2">🧪 Corriendo pruebas… <span class="bad">1 falla</span></li>
+				<li style="--s:3">🔧 Corrigiendo el caso que falló…</li>
+				<li style="--s:4" class="good">✅ 24 de 24 pruebas pasan</li>
+			</ol>
+		</div>
+		<p class="foot-cite" data-step style="--i:3">Usa la computadora, el navegador y herramientas por su cuenta {{ cite("computeruse", "claudecode") | safe }}.</p>
+	</div>
+	<aside class="notes">Un chatbot responde. Un agente actúa: planifica, usa herramientas, revisa su propio trabajo y corrige errores. La persona define qué hay que lograr y revisa el resultado. Esto está cambiando sobre todo la programación, pero llega a cualquier trabajo de oficina.</aside>
+</section>
+
+{# ── 8 · Professions (flip cards) ────────────────────────── #}
+<section class="slide" data-hue="160" aria-label="Cómo cambian las profesiones">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>Las profesiones</p>
+		<h2 data-step style="--i:1">Antes vs. ahora <span class="muted small">(toca cada tarjeta)</span></h2>
+		<div class="flips">
+			{%- for p in professions %}
+			<button type="button" class="flip" data-step style="--i:{{ loop.index + 1 }}" aria-pressed="false" aria-label="{{ p.name }}: ver cómo cambió">
+				<span class="flip-inner">
+					<span class="flip-face flip-front">
+						<span class="flip-icon">{{ p.icon }}</span>
+						<strong>{{ p.name }}</strong>
+						<span class="flip-label">Antes</span>
+						<span>{{ p.before }}</span>
+					</span>
+					<span class="flip-face flip-back">
+						<span class="flip-label">Ahora</span>
+						<span>{{ p.now }}</span>
+						{% if p.refs.length %}<span>{{ cite(p.refs) | safe }}</span>{% endif %}
+					</span>
+				</span>
+			</button>
+			{%- endfor %}
+		</div>
+	</div>
+	<aside class="notes">Pide a alguien que elija una carrera y voltea la tarjeta. El patrón se repite: la IA hace la parte repetitiva y la persona decide, revisa y se hace responsable. Ninguna de estas carreras desapareció: cambió lo que se hace en el día a día.</aside>
+</section>
+
+{# ── 9 · What AI still does badly ────────────────────────── #}
+<section class="slide" data-hue="10" aria-label="Lo que la IA aún no hace bien">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>Ojo</p>
+		<h2 data-step style="--i:1">Lo que la IA todavía no hace bien</h2>
+		<div class="cards4">
+			<div class="mini shake" data-step style="--i:2"><span>🤥</span><b>Inventa cosas</b><p>Abogados fueron sancionados por presentar casos falsos creados por IA. {{ cite("avianca") | safe }}</p></div>
+			<div class="mini" data-step style="--i:3"><span>⚖️</span><b>Responsabilizarse</b><p>Una IA no firma un diagnóstico ni un puente.</p></div>
+			<div class="mini" data-step style="--i:4"><span>❤️</span><b>Empatía real</b><p>Acompañar, motivar y convencer siguen siendo humanos.</p></div>
+			<div class="mini" data-step style="--i:5"><span>🎯</span><b>Saber qué pedir</b><p>Sin buenas preguntas, salen malas respuestas.</p></div>
+		</div>
+	</div>
+	<aside class="notes">Este es el espacio donde está su futuro: la IA es rápida pero no es confiable por sí sola. Las personas que saben del tema detectan cuándo se equivoca. Por eso estudiar sigue importando: para poder revisar a la IA, no para competir con ella.</aside>
+</section>
+
+{# ── 10 · Choosing a career ──────────────────────────────── #}
+<section class="slide" data-hue="160" aria-label="Cómo elegir tu carrera">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>Para elegir carrera</p>
+		<h2 data-step style="--i:1">4 ideas para llevarte</h2>
+		<ol class="tips">
+			<li data-step style="--i:2"><span>🔥</span><p><b>Elige lo que te apasiona.</b> La IA va a estar en todas las carreras.</p></li>
+			<li data-step style="--i:3"><span>🧱</span><p><b>Aprende bien lo básico.</b> Para saber cuándo la IA se equivoca.</p></li>
+			<li data-step style="--i:4"><span>🛠️</span><p><b>Usa la IA como herramienta.</b> Que te ayude a pensar, no que piense por ti.</p></li>
+			<li data-step style="--i:5"><span>🤝</span><p><b>Entrena lo humano.</b> Comunicar, trabajar en equipo, liderar.</p></li>
+		</ol>
+		<p class="foot-cite big-stat" data-step style="--i:6">A 2030: <b class="accent" data-count="170">170</b> millones de empleos nuevos y 92 millones desplazados en el mundo {{ cite("wef") | safe }}.</p>
+	</div>
+	<aside class="notes">El Foro Económico Mundial proyecta más empleos creados que eliminados, pero distintos a los de hoy. Entre los que más crecen están los especialistas en datos, en IA y los desarrolladores de software, aunque toda carrera va a usar IA. La clave no es huir de la IA: es elegir lo que te gusta y aprender a usarla bien.</aside>
+</section>
+
+{# ── 11 · Closing ────────────────────────────────────────── #}
+<section class="slide slide--center" data-hue="160" aria-label="Cierre">
+	<div class="slide-inner">
+		<p class="mega pop" data-step>La IA no elige tu carrera.</p>
+		<p class="mega gradient-text pop" data-step style="--i:2">Tú sí.</p>
+		<p class="question" data-step style="--i:4">💭 ¿Qué tarea de tu carrera soñada le darías a una IA? ¿Cuál nunca?</p>
+	</div>
+	<aside class="notes">Cierra con la pregunta y abre conversación. Si hay tiempo, haz una demo en vivo: pídele a una IA que explique una carrera que les interese y revisen juntos si la respuesta es correcta.</aside>
+</section>
+
+{# ── 12 · References (IEEE) ──────────────────────────────── #}
+<section class="slide" id="refs" data-hue="160" aria-label="Fuentes">
+	<div class="slide-inner">
+		<p class="eyebrow">Fuentes</p>
+		<ol class="refs">
+			{%- for r in refs %}
+			<li>{{ r.text | safe }}</li>
+			{%- endfor %}
+		</ol>
+	</div>
+	<aside class="notes">Referencias de cada dato de la presentación.</aside>
+</section>

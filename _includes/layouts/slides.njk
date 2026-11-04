@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="{{ lang or metadata.language }}">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+		<title>{{ title or metadata.title }}</title>
+		<meta name="description" content="{{ description or metadata.description }}">
+		<link rel="canonical" href="{{ page.url | absoluteUrl(metadata.url) }}">
+		<meta property="og:title" content="{{ title or metadata.title }}">
+		<meta property="og:description" content="{{ description or metadata.description }}">
+		<meta property="og:url" content="{{ page.url | absoluteUrl(metadata.url) }}">
+		<meta property="og:type" content="website">
+		{% if metadata.socialImage %}
+			<meta property="og:image" content="{{ metadata.socialImage }}">
+			<meta name="twitter:card" content="summary_large_image">
+		{% endif %}
+
+		<script eleventy:ignore>
+			(function () {
+				try {
+					var stored = localStorage.getItem('theme');
+					document.documentElement.setAttribute('data-theme', stored || 'dark');
+				} catch (e) {
+					document.documentElement.setAttribute('data-theme', 'dark');
+				}
+			})();
+		</script>
+
+		<style eleventy:ignore>
+			{% include "css/index.css" %}
+			{% include "css/slides.css" %}
+		</style>
+	</head>
+	<body class="deck-body">
+		<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+		<div class="deck-progress" aria-hidden="true"><span id="deck-progress-bar"></span></div>
+
+		<div class="deck-top">
+			<a href="/" class="deck-home">JussMor</a>
+			<span class="deck-title">{{ title }}</span>
+		</div>
+
+		<div class="deck" id="deck" aria-roledescription="presentación">
+			{{ content | safe }}
+		</div>
+
+		<div class="deck-controls" role="toolbar" aria-label="Controles de la presentación">
+			<button type="button" class="deck-btn" id="deck-prev" aria-label="Diapositiva anterior" title="Anterior (←)">&larr;</button>
+			<span class="deck-counter" id="deck-counter" aria-live="polite">1 / 1</span>
+			<button type="button" class="deck-btn" id="deck-next" aria-label="Diapositiva siguiente" title="Siguiente (→ o espacio)">&rarr;</button>
+			<span class="deck-sep" aria-hidden="true"></span>
+			<button type="button" class="deck-btn" id="deck-notes-btn" aria-label="Notas del presentador" aria-pressed="false" title="Notas (N)">✎</button>
+			<button type="button" class="deck-btn" id="deck-theme" aria-label="Cambiar tema" title="Tema (T)">◐</button>
+			<button type="button" class="deck-btn" id="deck-fullscreen" aria-label="Pantalla completa" title="Pantalla completa (F)">⛶</button>
+		</div>
+
+		<div class="deck-notes" id="deck-notes" hidden>
+			<p class="deck-notes-label">Notas del presentador</p>
+			<p id="deck-notes-text"></p>
+		</div>
+
+		<script eleventy:ignore>
+			(function () {
+				var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+				var total = slides.length;
+				if (!total) return;
+				var bar = document.getElementById('deck-progress-bar');
+				var counter = document.getElementById('deck-counter');
+				var prevBtn = document.getElementById('deck-prev');
+				var nextBtn = document.getElementById('deck-next');
+				var current = -1;
+				var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				var notesBox = document.getElementById('deck-notes');
+				var notesText = document.getElementById('deck-notes-text');
+				var notesBtn = document.getElementById('deck-notes-btn');
+				var timers = [];
+
+				/* Keep original text of typed elements so they can be replayed */
+				document.querySelectorAll('[data-type]').forEach(function (el) { el.dataset.full = el.textContent; });
+
+				var frames = [];
+				function clearTimers() {
+					timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame);
+					timers = []; frames = [];
+				}
+
+				function countUp(el) {
+					var target = parseFloat(el.getAttribute('data-count'));
+					var fmt = new Intl.NumberFormat('en-US');
+					if (reduced) { el.textContent = fmt.format(target); return; }
+					var start = null, dur = 1400;
+					function tick(t) {
+						if (start === null) start = t;
+						var p = Math.min(1, (t - start) / dur);
+						var eased = 1 - Math.pow(1 - p, 3);
+						el.textContent = fmt.format(Math.round(target * eased));
+						if (p < 1) frames.push(requestAnimationFrame(tick));
+					}
+					el.textContent = '0';
+					frames.push(requestAnimationFrame(tick));
+				}
+
+				function typeOut(el) {
+					var full = el.dataset.full || (el.dataset.full = el.textContent);
+					if (reduced) { el.textContent = full; return; }
+					var chars = Array.from(full);
+					el.textContent = '';
+					el.classList.add('is-typing');
+					chars.forEach(function (c, k) {
+						timers.push(setTimeout(function () {
+							el.textContent += c;
+							if (k === chars.length - 1) el.classList.remove('is-typing');
+						}, 500 + k * 45));
+					});
+				}
+
+				function animateSlide(slide) {
+					clearTimers();
+					slide.querySelectorAll('[data-count]').forEach(countUp);
+					slide.querySelectorAll('[data-type]').forEach(typeOut);
+					slide.querySelectorAll('.flip.is-flipped').forEach(function (f) {
+						f.classList.remove('is-flipped'); f.setAttribute('aria-pressed', 'false');
+					});
+					var hue = slide.getAttribute('data-hue');
+					if (hue) document.body.style.setProperty('--h', hue);
+					var notes = slide.querySelector('.notes');
+					notesText.textContent = notes ? notes.textContent.trim() : '';
+				}
+
+				function toggleNotes() {
+					notesBox.hidden = !notesBox.hidden;
+					notesBtn.setAttribute('aria-pressed', String(!notesBox.hidden));
+				}
+
+				function fromHash() {
+					var n = parseInt((location.hash || '').replace('#', ''), 10);
+					return isNaN(n) ? 0 : n - 1;
+				}
+
+				function go(n) {
+					n = Math.max(0, Math.min(total - 1, n));
+					if (n === current) return;
+					slides.forEach(function (s, k) {
+						var active = k === n;
+						s.classList.toggle('is-active', active);
+						s.classList.toggle('is-past', k < n);
+						s.setAttribute('aria-hidden', active ? 'false' : 'true');
+						s.inert = !active;
+					});
+					current = n;
+					slides[n].scrollTop = 0;
+					animateSlide(slides[n]);
+					counter.textContent = (n + 1) + ' / ' + total;
+					bar.style.transform = 'scaleX(' + ((n + 1) / total) + ')';
+					prevBtn.disabled = n === 0;
+					nextBtn.disabled = n === total - 1;
+					if (fromHash() !== n) history.replaceState(null, '', '#' + (n + 1));
+				}
+
+				function toggleFullscreen() {
+					if (!document.fullscreenElement) {
+						if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+					} else if (document.exitFullscreen) {
+						document.exitFullscreen();
+					}
+				}
+
+				function toggleTheme() {
+					var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+					document.documentElement.setAttribute('data-theme', next);
+					try { localStorage.setItem('theme', next); } catch (e) {}
+				}
+
+				prevBtn.addEventListener('click', function () { go(current - 1); });
+				nextBtn.addEventListener('click', function () { go(current + 1); });
+				document.getElementById('deck-fullscreen').addEventListener('click', toggleFullscreen);
+				document.getElementById('deck-theme').addEventListener('click', toggleTheme);
+				notesBtn.addEventListener('click', toggleNotes);
+
+				/* Flip cards */
+				document.addEventListener('click', function (e) {
+					var card = e.target.closest && e.target.closest('.flip');
+					if (!card) return;
+					var on = card.classList.toggle('is-flipped');
+					card.setAttribute('aria-pressed', String(on));
+				});
+
+				document.addEventListener('keydown', function (e) {
+					if (e.metaKey || e.ctrlKey || e.altKey) return;
+					var t = e.target;
+					if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+					/* Let Space/Enter press a focused button (e.g. flip cards) */
+					if (t && t.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+					switch (e.key) {
+						case 'ArrowRight': case 'PageDown': case ' ':
+							e.preventDefault(); go(current + 1); break;
+						case 'ArrowLeft': case 'PageUp':
+							e.preventDefault(); go(current - 1); break;
+						case 'Home': e.preventDefault(); go(0); break;
+						case 'End': e.preventDefault(); go(total - 1); break;
+						case 'f': case 'F': toggleFullscreen(); break;
+						case 't': case 'T': toggleTheme(); break;
+						case 'n': case 'N': toggleNotes(); break;
+					}
+				});
+
+				/* Swipe on touch screens (horizontal only, so vertical scroll still works) */
+				var sx = 0, sy = 0;
+				document.addEventListener('touchstart', function (e) {
+					sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+				}, { passive: true });
+				document.addEventListener('touchend', function (e) {
+					var dx = e.changedTouches[0].clientX - sx;
+					var dy = e.changedTouches[0].clientY - sy;
+					if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1));
+				}, { passive: true });
+
+				/* Jump links inside slides: <a data-goto="refs"> */
+				document.addEventListener('click', function (e) {
+					var link = e.target.closest && e.target.closest('[data-goto]');
+					if (!link) return;
+					var target = document.getElementById(link.getAttribute('data-goto'));
+					var idx = slides.indexOf(target);
+					if (idx >= 0) { e.preventDefault(); go(idx); }
+				});
+
+				window.addEventListener('hashchange', function () { go(fromHash()); });
+				go(fromHash());
+				document.documentElement.classList.add('deck-ready');
+			})();
+		</script>
+	</body>
+</html>
