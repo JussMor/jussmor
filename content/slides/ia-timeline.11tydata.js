@@ -2,6 +2,8 @@
 // References are numbered IEEE-style by their order in `refs` (order of first appearance).
 
 const refs = [
+	{ id: "iana", text: 'Internet Assigned Numbers Authority, "Time Zone Database" (zones America/Guayaquil and America/New_York). [Online]. Available: https://www.iana.org/time-zones' },
+	{ id: "swaa", text: 'J. M. Barrero, N. Bloom, and S. J. Davis, "Survey of Working Arrangements and Attitudes (SWAA)," WFH Research, 2025. [Online]. Available: https://wfhresearch.com/' },
 	{ id: "chatgpt", text: 'K. Hu, "ChatGPT sets record for fastest-growing user base – analyst note," <i>Reuters</i>, Feb. 2, 2023.' },
 	{ id: "gpt4", text: 'OpenAI, "GPT-4 technical report," arXiv:2303.08774, 2023.' },
 	{ id: "gpt4o", text: 'OpenAI, "Hello GPT-4o," May 13, 2024. [Online]. Available: https://openai.com/index/hello-gpt-4o/' },
@@ -119,6 +121,96 @@ const neuron = {
 	dotY: sy(sigmoid(neuronZ)).toFixed(1),
 };
 
+// ── Dot map of the Americas (remote-work slide) ─────────────────────────────
+// Land as longitude intervals per 2.5° latitude band (hand-traced, approximate).
+// Coordinates: x = lon + 170, y = 75 - lat (equirectangular, 1 unit = 1°).
+const LAND = [
+	[70, [[-162, -141], [-128, -80], [-55, -25]]],
+	[67.5, [[-165, -82], [-75, -62], [-53, -30]]],
+	[65, [[-166, -85], [-75, -63], [-52, -38]]],
+	[62.5, [[-165, -94], [-78, -70], [-50, -42]]],
+	[60, [[-162, -94], [-77, -65], [-46, -43]]],
+	[57.5, [[-158, -154], [-135, -93], [-77, -62]]],
+	[55, [[-131, -60]]],
+	[52.5, [[-128, -56]]],
+	[50, [[-127, -64], [-59, -53]]],
+	[47.5, [[-124, -60], [-59, -53]]],
+	[45, [[-124, -64]]],
+	[42.5, [[-124, -70]]],
+	[40, [[-124, -74]]],
+	[37.5, [[-122.5, -76]]],
+	[35, [[-120.5, -76]]],
+	[32.5, [[-117, -80]]],
+	[30, [[-115, -81]]],
+	[27.5, [[-114.5, -112.5], [-111, -97.5], [-82.5, -80]]],
+	[25, [[-112, -110.5], [-108, -97.5], [-81, -80.2]]],
+	[22.5, [[-105.5, -97.8], [-90.5, -87], [-84, -75]]],
+	[20, [[-105.5, -96.5], [-91, -87], [-77, -68.5]]],
+	[17.5, [[-101.5, -88], [-78.3, -76.3]]],
+	[15, [[-92.5, -83.2]]],
+	[12.5, [[-87.5, -83.5], [-72.5, -70.5]]],
+	[10, [[-85.8, -83], [-76, -61]]],
+	[7.5, [[-82, -77.5], [-77.5, -58]]],
+	[5, [[-77.5, -51.5]]],
+	[2.5, [[-79, -50]]],
+	[0, [[-91.5, -89.5], [-80.5, -49.5]]],
+	[-2.5, [[-81, -41]]],
+	[-5, [[-81.2, -35.5]]],
+	[-7.5, [[-79.6, -34.8]]],
+	[-10, [[-78.2, -36]]],
+	[-12.5, [[-77, -38]]],
+	[-15, [[-75.5, -39]]],
+	[-17.5, [[-71.5, -39.3]]],
+	[-20, [[-70.2, -40.5]]],
+	[-22.5, [[-70.3, -42]]],
+	[-25, [[-70.5, -47.5]]],
+	[-27.5, [[-70.9, -48.5]]],
+	[-30, [[-71.5, -50.5]]],
+	[-32.5, [[-71.6, -52.5]]],
+	[-35, [[-72.2, -57]]],
+	[-37.5, [[-73.5, -57.5]]],
+	[-40, [[-73.8, -62]]],
+	[-42.5, [[-74, -64]]],
+	[-45, [[-75, -66.5]]],
+	[-47.5, [[-75.5, -65.8]]],
+	[-50, [[-75.5, -68.5]]],
+	[-52.5, [[-74.5, -68.5]]],
+	[-55, [[-70, -66]]],
+];
+const STEP = 2.5;
+const px = (lon) => +(lon + 170).toFixed(2);
+const py = (lat) => +(75 - lat).toFixed(2);
+const mapDots = LAND.flatMap(([lat, spans], row) => {
+	const offset = row % 2 ? STEP / 2 : 0; // hex-style stagger
+	const dots = [];
+	for (let lon = -170 + offset; lon <= -20; lon += STEP) {
+		if (spans.some(([w, e]) => lon >= w - 0.9 && lon <= e + 0.9)) {
+			dots.push({ x: px(lon), y: py(lat), d: row }); // d = row, drives the reveal wave
+		}
+	}
+	return dots;
+});
+
+// Home dot sits on Quito. tz = difference vs. Ecuador (UTC−5, no DST) during US standard time.
+const home = { name: "Ecuador", lon: -78.5, lat: -0.2 };
+const hubs = [
+	{ name: "San Francisco", lon: -122.4, lat: 37.8, tz: "−3 h", anchor: "end", dx: -2.2, dy: 1.2 },
+	{ name: "Austin", lon: -97.7, lat: 30.3, tz: "−1 h", anchor: "end", dx: -2.2, dy: 1.2 },
+	{ name: "Toronto", lon: -79.4, lat: 43.7, tz: "= hora", anchor: "end", dx: -2, dy: -2 },
+	{ name: "Nueva York", lon: -74.0, lat: 40.7, tz: "= hora", anchor: "start", dx: 2.2, dy: 1.2 },
+	{ name: "Miami", lon: -80.2, lat: 25.8, tz: "= hora", anchor: "start", dx: 2.2, dy: 1.2 },
+];
+// Curved arc from home to each hub (quadratic Bézier bowed to the left)
+const arcs = hubs.map((h, i) => {
+	const x1 = px(home.lon), y1 = py(home.lat), x2 = px(h.lon), y2 = py(h.lat);
+	const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+	const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+	const bow = 0.22 * len;
+	const cx = mx - (dy / len) * bow, cy = my + (dx / len) * bow;
+	return { ...h, i, x: x2, y: y2, d: `M${x1} ${y1} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}` };
+});
+const map = { dots: mapDots, home: { ...home, x: px(home.lon), y: py(home.lat) }, arcs };
+
 export default {
 	layout: "layouts/slides.njk",
 	permalink: "/slides/ia-timeline/",
@@ -131,6 +223,7 @@ export default {
 	contextSquares,
 	professions,
 	nn,
+	map,
 	sigmoidPath,
 	neuron,
 };

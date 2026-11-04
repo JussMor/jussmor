@@ -14,6 +14,43 @@
 	<aside class="notes">Pregunta al grupo: ¿quién ya usó ChatGPT, Gemini o Claude para una tarea? Hoy no es una clase de historia: vamos a ver qué puede hacer la IA hoy y qué significa para la carrera que elijan.</aside>
 </section>
 
+{# ── 1b · Remote work map ────────────────────────────────── #}
+<section class="slide" data-hue="150" aria-label="Trabajo remoto en América">
+	<div class="slide-inner">
+		<div class="remote">
+			<svg class="amap" viewBox="0 0 150 132" role="img" aria-label="Mapa de América: desde Ecuador salen conexiones a San Francisco, Austin, Toronto, Nueva York y Miami">
+				<g class="amap-dots">
+					{%- for d in map.dots %}<circle cx="{{ d.x }}" cy="{{ d.y }}" r=".85" style="--d:{{ d.d }}"/>{%- endfor %}
+				</g>
+				{%- for a in map.arcs %}
+				<path class="amap-arc" d="{{ a.d }}" pathLength="100" style="--k:{{ a.i }}"/>
+				<path class="amap-pulse" d="{{ a.d }}" pathLength="100" style="--k:{{ a.i }}"/>
+				<g class="amap-hub" style="--k:{{ a.i }}">
+					<circle cx="{{ a.x }}" cy="{{ a.y }}" r="1.6"/>
+					<text x="{{ a.x + a.dx }}" y="{{ a.y + a.dy }}" text-anchor="{{ a.anchor }}">{{ a.name }} <tspan>{{ a.tz }}</tspan></text>
+				</g>
+				{%- endfor %}
+				<g class="amap-home">
+					<circle class="amap-ring" cx="{{ map.home.x }}" cy="{{ map.home.y }}" r="2.2"/>
+					<circle cx="{{ map.home.x }}" cy="{{ map.home.y }}" r="2.2"/>
+					<text x="{{ map.home.x - 3.5 }}" y="{{ map.home.y + 1.3 }}" text-anchor="end">📍 {{ map.home.name }}</text>
+				</g>
+			</svg>
+			<div class="remote-text">
+				<p class="eyebrow" data-step>Trabajo remoto</p>
+				<h2 data-step style="--i:1">Vives aquí, trabajas allá</h2>
+				<ul class="remote-points">
+					<li data-step style="--i:2"><span>🕘</span><p><b>Mismo horario.</b> Ecuador tiene 0–1 h de diferencia con Nueva York todo el año. {{ cite("iana") | safe }}</p></li>
+					<li data-step style="--i:3"><span>🏠</span><p><b>Ya es normal.</b> ~1 de cada 4 días de trabajo pagados en EE. UU. se hace desde casa. {{ cite("swaa") | safe }}</p></li>
+					<li data-step style="--i:4"><span>🔑</span><p><b>Lo que necesitas:</b> inglés, buen internet, un portafolio y disciplina. <span class="tag tag--inline">Recomendación</span></p></li>
+				</ul>
+				<p class="foot-cite" data-step style="--i:5">Diferencias en horario de invierno de EE. UU.; en verano, EE. UU. adelanta 1 h.</p>
+			</div>
+		</div>
+	</div>
+	<aside class="notes">Cuenta tu caso: trabajas desde Ecuador para empresas de Estados Unidos sin mudarte. Ecuador está en la misma zona horaria que la costa este de EE. UU., así que las reuniones caen en horario normal; por eso a Latinoamérica le llaman «nearshore». Internet y la IA hicieron que el lugar donde vives importe menos que lo que sabes hacer y cómo lo comunicas. El inglés abre esa puerta.</aside>
+</section>
+
 {# ── 2 · Four years in one line ──────────────────────────── #}
 <section class="slide" data-hue="190" aria-label="Cuatro años que cambiaron todo">
 	<div class="slide-inner">
