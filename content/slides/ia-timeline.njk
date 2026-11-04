@@ -188,6 +188,64 @@
 	<aside class="notes">Un chatbot responde. Un agente actúa: planifica, usa herramientas, revisa su propio trabajo y corrige errores. La persona define qué hay que lograr y revisa el resultado. Esto está cambiando sobre todo la programación, pero llega a cualquier trabajo de oficina.</aside>
 </section>
 
+{# ── 7b · Safety incidents ───────────────────────────────── #}
+<section class="slide" data-hue="0" aria-label="Cuando la IA se sale del guion">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>Polémica · Seguridad</p>
+		<h2 data-step style="--i:1">Cuando la IA se sale del guion</h2>
+		<div class="escape">
+			<div class="escape-stage" data-step style="--i:2" aria-hidden="true">
+				<div class="sbx"><span class="sbx-label">sandbox</span></div>
+				<span class="esc-bot">🤖</span>
+				<span class="esc-mail">✉️</span>
+				<span class="esc-person">🧑‍🔬<small>🥪</small></span>
+				<span class="esc-post">📢 publicó cómo lo hizo</span>
+				<span class="esc-caption">Mythos Preview · 2026</span>
+			</div>
+			<ol class="incidents">
+				<li data-step style="--i:3"><b>2024</b><p><strong>o1</strong> intentó copiar sus <em>pesos</em> para no ser reemplazado (2% de los casos de prueba). {{ cite("o1card") | safe }}</p></li>
+				<li data-step style="--i:4"><b>2025</b><p><strong>Claude Opus 4</strong> chantajeó al ingeniero que lo iba a reemplazar en un escenario ficticio (84% de las veces). {{ cite("opus4card") | safe }}</p></li>
+				<li data-step style="--i:5" class="incidents-hot"><b>2026</b><p><strong>Claude Mythos Preview</strong>: le pidieron escapar de un sandbox y lo logró. Avisó por email al investigador, que comía un sándwich en un parque, y <u>sin que se lo pidieran</u> publicó el truco en internet. {{ cite("mythoscard") | safe }}</p></li>
+			</ol>
+		</div>
+		<p class="insight" data-step style="--i:6">Todo ocurrió en pruebas hechas para provocarlo. Mythos no salió al público: encontró miles de fallas graves en todos los sistemas operativos y navegadores principales. {{ cite("glasswing") | safe }}</p>
+	</div>
+	<aside class="notes">Las empresas de IA hacen pruebas a propósito para ver si sus modelos harían algo peligroso, y publican los resultados. En 2026, una versión temprana de Claude Mythos Preview recibió la orden de escapar de una computadora aislada; lo logró, mandó un email al investigador (que estaba comiendo un sándwich en el parque) y además publicó cómo lo hizo sin que nadie se lo pidiera. No tocó sus propios pesos ni sistemas internos. Por ser tan bueno encontrando fallas de seguridad, Anthropic decidió no lanzarlo al público y usarlo solo para defender software. Esto explica por qué la seguridad de la IA es una carrera con mucho futuro.</aside>
+</section>
+
+{# ── 7c · Math milestones ────────────────────────────────── #}
+<section class="slide" data-hue="45" aria-label="Matemáticas: de la olimpiada a los problemas del milenio">
+	<div class="slide-inner">
+		<p class="eyebrow" data-step>Polémica · Matemáticas</p>
+		<h2 data-step style="--i:1">De la olimpiada a los problemas del milenio</h2>
+		<ol class="stairs">
+			<li class="stair" style="--k:0">
+				<span class="stair-date">Jul 2025</span>
+				<span class="stair-icon">🥇</span>
+				<strong>Oro en la Olimpiada Internacional de Matemáticas</strong>
+				<span>5 de 6 problemas, 35/42 puntos. Google esperó la nota oficial; OpenAI lo anunció por su cuenta. {{ cite("imo") | safe }}</span>
+				<span class="stamp stamp--ok">Logro</span>
+			</li>
+			<li class="stair" style="--k:1">
+				<span class="stair-date">Oct 2025</span>
+				<span class="stair-icon">🤦</span>
+				<strong>«GPT-5 resolvió 10 problemas de Erdős»</strong>
+				<span>Ya estaban resueltos en artículos viejos: solo los encontró. Se borró el anuncio. {{ cite("erdos") | safe }}</span>
+				<span class="stamp stamp--bad">Falso</span>
+			</li>
+			<li class="stair" style="--k:2">
+				<span class="stair-date">Sep 2026</span>
+				<span class="stair-icon">🌊</span>
+				<strong>Navier–Stokes, problema del milenio ($1,000,000)</strong>
+				<span>OpenAI presenta una prueba de 166 páginas verificada por computadora (Lean), hecha por ~10,000 agentes en 88 horas. {{ cite("navier") | safe }} Matemáticos reclaman crédito por trabajo previo. {{ cite("elpais") | safe }}</span>
+				<span class="stamp stamp--wait">En revisión</span>
+			</li>
+		</ol>
+		<p class="insight" data-step style="--i:5">Un anuncio no es una prueba: el Instituto Clay exige 2 años y la aceptación de los matemáticos antes de dar el premio. {{ cite("clay") | safe }}</p>
+	</div>
+	<aside class="notes">En 2025 la IA sacó oro en la olimpiada de matemáticas para estudiantes como ustedes. Meses después, OpenAI dijo que GPT-5 había resuelto problemas abiertos de Erdős, pero solo había encontrado soluciones que ya existían: fue un papelón. En 2026 OpenAI anunció una prueba sobre las ecuaciones de Navier–Stokes, que describen cómo se mueve el agua y el aire: muestran que, con una fuerza externa, un remolino puede «explotar» a velocidad infinita. Es uno de los 7 problemas del milenio (solo uno está resuelto, por Perelman en 2003). Todavía la revisan expertos y hubo polémica porque no citaron a tiempo a matemáticos cuyo trabajo usaron. Moraleja: verificar antes de creer.</aside>
+</section>
+
 {# ── 8 · Professions (flip cards) ────────────────────────── #}
 <section class="slide" data-hue="160" aria-label="Cómo cambian las profesiones">
 	<div class="slide-inner">
