@@ -2,6 +2,7 @@
 title: "Learn Bash in the AI Era: Essential Commands & Cheat Sheet"
 description: Master the most important Bash commands for automation, development, and AI workflows. Learn the basics, explore advanced shell scripting, and download our Bash Cheat Sheet to boost your productivity.
 date: 2025-08-27
+topic: ai
 tags:
   - bash
   - automation

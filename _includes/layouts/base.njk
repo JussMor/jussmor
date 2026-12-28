@@ -3,10 +3,12 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-		<title>{{ title or metadata.title }}</title>
+		<meta name="color-scheme" content="dark">
+		{# Loaded early so the first paint already has it. Same file as the @font-face in css/index.css #}
+		<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ahuQ2e8.woff2">
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<meta name="theme-color" content="#201F1B">
+		<title>{% if title %}{{ title }} | {% endif %}{{ metadata.title }}</title>
 		<meta name="description" content="{{ description or metadata.description }}">
 		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
 		<script src="https://analytics.ahrefs.com/analytics.js" data-key="C4amfoddIHrzNPGl4TCVzQ" async></script>
@@ -16,28 +18,41 @@
 		<meta property="og:description" content="{{ description or metadata.description }}">
 		<meta property="og:url" content="{{ page.url | absoluteUrl(metadata.url) }}">
 		<meta property="og:type" content="website">
-		{% set seoImg = seoImage or image or metadata.socialImage %}
+		{% set seoImg = seoImage or image %}
 		{% if seoImg %}
-			<meta property="og:image" content="{{ seoImg | absoluteUrl(metadata.url) }}">
-			<meta name="twitter:card" content="summary_large_image">
-			<meta name="twitter:image" content="{{ seoImg | absoluteUrl(metadata.url) }}">
+		<meta property="og:image" content="{{ seoImg | absoluteUrl(metadata.url) }}">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:image" content="{{ seoImg | absoluteUrl(metadata.url) }}">
 		{% else %}
-			<meta name="twitter:card" content="summary">
+		{% include "social-meta.njk" %}
 		{% endif %}
 
-		<script>
+		{# Direction of cross-page view transitions. This has to run in the head:
+		   `pagereveal` fires before deferred scripts do. #}
+		<script eleventy:ignore>
 			(function () {
-				try {
-					var stored = localStorage.getItem('theme');
-					var theme = stored || 'dark';
-					document.documentElement.setAttribute('data-theme', theme);
-				} catch (e) {}
+				function navOrder(url) {
+					if (!url) return 0;
+					if (url.indexOf('/about/') !== -1) return 3;
+					if (/\/(insights|blog|tags)\//.test(url)) return 2;
+					return 1;
+				}
+				function setDirection(transition, fromUrl, toUrl) {
+					var from = navOrder(fromUrl), to = navOrder(toUrl);
+					if (to > from) transition.types.add('forward');
+					else if (to < from) transition.types.add('backward');
+				}
+				window.addEventListener('pageswap', function (e) {
+					if (!e.viewTransition || !e.activation) return;
+					setDirection(e.viewTransition, e.activation.from && e.activation.from.url, e.activation.entry && e.activation.entry.url);
+				});
+				window.addEventListener('pagereveal', function (e) {
+					var act = window.navigation && navigation.activation;
+					if (!e.viewTransition || !act) return;
+					setDirection(e.viewTransition, act.from && act.from.url, location.href);
+				});
 			})();
 		</script>
-
-		<style>
-			/* This is an arbitrary CSS string added to the bundle */
-		</style>
 
 		<style>
 			{% include "css/index.css" %}
@@ -46,119 +61,22 @@
 		<style>
 			{% getBundle "css" %}
 		</style>
-
-		<script type="module">
-			{% include "node_modules/@zachleat/heading-anchors/heading-anchors.js" %}
-		</script>
 	</head>
 	<body>
 		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
 
+		{% include "brand/sprite.svg" %}
+
 		{% include "header.njk" %}
 
 		<main id="main">
-			<heading-anchors>
-				{{ content | safe }}
-			</heading-anchors>
+			{{ content | safe }}
 		</main>
 
-		<footer>
-			<p><em>JussMor &mdash; &copy; 2025</em></p>
-		</footer>
+		{% include "footer.njk" %}
 
 		<!-- {{ page.url }} built on {% currentBuildDate %} -->
 
-		<script>
-			/* Theme toggle */
-			(function () {
-				var btn = document.getElementById('theme-toggle');
-				if (!btn) return;
-				function apply(theme) {
-					document.documentElement.setAttribute('data-theme', theme);
-					try { localStorage.setItem('theme', theme); } catch (e) {}
-					btn.setAttribute('aria-pressed', theme === 'dark');
-				}
-				btn.addEventListener('click', function () {
-					var current = document.documentElement.getAttribute('data-theme') || 'dark';
-					apply(current === 'dark' ? 'light' : 'dark');
-				});
-				apply(document.documentElement.getAttribute('data-theme') || 'dark');
-			})();
-		</script>
-
-		<script>
-			/* View Transitions: directional types + reveal blink fix */
-			(function () {
-				/* Map URLs to a nav order so we know forward vs backward */
-				function navOrder(url) {
-					if (!url) return 0;
-					if (url.indexOf('/about/') !== -1) return 3;
-					if (url.indexOf('/insights/') !== -1 ||
-						url.indexOf('/blog/')    !== -1 ||
-						url.indexOf('/tags/')    !== -1) return 2;
-					return 1;
-				}
-
-				/* pageswap: fires on the OLD page before snapshot capture.
-				   Set the transition type so CSS can read it on both sides. */
-				window.addEventListener('pageswap', function (e) {
-					if (!e.viewTransition || !e.activation) return;
-					var from = navOrder(e.activation.from  && e.activation.from.url);
-					var to   = navOrder(e.activation.entry && e.activation.entry.url);
-					if (to > from) e.viewTransition.types.add('forward');
-					else if (to < from) e.viewTransition.types.add('backward');
-				});
-
-				/* pagereveal: fires on the NEW page before first paint.
-				   Mark in-viewport .reveal elements visible immediately
-				   so they don’t blink when the transition layer lifts. */
-				window.addEventListener('pagereveal', function (e) {
-					var vh = window.innerHeight;
-					document.querySelectorAll('.reveal:not(.in-view)').forEach(function (el) {
-						if (el.getBoundingClientRect().top < vh) {
-							el.style.transition = 'none';
-							el.classList.add('in-view');
-							requestAnimationFrame(function () { el.style.transition = ''; });
-						}
-					});
-
-					/* Set direction type on incoming page too */
-					if (!e.viewTransition) return;
-					try {
-						var act = navigation.activation;
-						var from = navOrder(act && act.from && act.from.url);
-						var to   = navOrder(location.href);
-						if (to > from) e.viewTransition.types.add('forward');
-						else if (to < from) e.viewTransition.types.add('backward');
-					} catch (_) {}
-				});
-			})();
-		</script>
-
-		<script>
-			/* Scroll reveal: IntersectionObserver for below-fold elements */
-			(function () {
-				var vh = window.innerHeight;
-				var obs = new IntersectionObserver(function (entries) {
-					entries.forEach(function (e) {
-						if (e.isIntersecting) {
-							e.target.classList.add('in-view');
-							obs.unobserve(e.target);
-						}
-					});
-				}, { threshold: 0.08 });
-
-				document.querySelectorAll('.reveal:not(.in-view)').forEach(function (el) {
-					if (el.getBoundingClientRect().top < vh) {
-						el.style.transition = 'none';
-						el.classList.add('in-view');
-					} else {
-						obs.observe(el);
-					}
-				});
-			})();
-		</script>
-
-		<script type="module" src="{% getBundleFileUrl "js" %}"></script>
+		<script type="module" eleventy:ignore>{% getBundle "js" %}</script>
 	</body>
 </html>

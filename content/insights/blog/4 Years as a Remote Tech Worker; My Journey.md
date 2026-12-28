@@ -2,6 +2,7 @@
 title: 4 Years as a Remote Tech Worker; My Journey
 description: Discover the inspiring journey of a self-taught remote developer from South America who overcame poverty, language barriers, and impostor syndrome to work in global tech. Learn how determination, curiosity, and resilience transformed his life and career
 date: 2025-07-14
+topic: society
 tags:
   - personal-grow
 ---

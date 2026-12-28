@@ -1,0 +1,88 @@
+/* ── About ────────────────────────────────────────────────── */
+.about-hero {
+	overflow: hidden;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2.5rem 4rem;
+	padding: clamp(1.5rem, 3vw, 3rem) var(--gutter) clamp(4rem, 7vw, 6.5rem);
+}
+.about-hero-text { flex: 1 1 min(35rem, 100%); min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
+.about-hero h1 { font-size: clamp(3.5rem, 8vw, 7.375rem); }
+.about-hero-text > p { max-width: 40rem; font-size: clamp(1.25rem, 1.7vw, 1.5625rem); }
+.about-hero .portrait { flex: 1 1 min(25rem, 100%); min-width: 0; max-width: 38.75rem; }
+
+.about-band { display: flex; flex-direction: column; gap: clamp(2.25rem, 4.4vw, 4rem); padding: var(--band) var(--gutter); }
+
+.expertise {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+	gap: 1.5rem 4rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.expertise li { display: flex; align-items: center; gap: 1.25rem; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.3; font-weight: 600; }
+.expertise li::before, .job::before {
+	content: "";
+	flex: none;
+	width: 1.625rem;
+	height: 1.625rem;
+	border-radius: 50%;
+	background: radial-gradient(circle closest-side, var(--dot-inner) 49%, var(--dot-outer) 51%);
+}
+
+/* Experience: a line of dots, sized like the waltz (one large, two small) */
+.job { --dot: 2.25rem; position: relative; display: flex; flex-wrap: wrap; gap: 1.25rem 4rem; padding: 0 0 4.5rem calc(3.25rem + clamp(1rem, 3vw, 2.75rem)); }
+.job:first-child { --dot: 3.25rem; }
+.job:last-child { --dot: 2.75rem; padding-bottom: 0; }
+.job::before { position: absolute; top: 0; left: calc((3.25rem - var(--dot)) / 2); width: var(--dot); height: var(--dot); }
+.job:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: var(--dot);
+	bottom: 0;
+	left: calc(1.625rem - 1.5px);
+	width: 3px;
+	background: var(--green);
+	opacity: .6;
+}
+.job-about { flex: 1 1 min(20rem, 100%); min-width: 0; display: flex; flex-direction: column; gap: .5rem; }
+.job-about h3 { font-size: clamp(2rem, 3.4vw, 3rem); }
+.job-period { color: var(--note); }
+.job ul { flex: 2 1 min(30rem, 100%); min-width: 0; display: flex; flex-direction: column; gap: .75rem; margin: 0; padding-left: 1.25rem; }
+
+.services-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 4rem; }
+.services-head p { max-width: 32.5rem; }
+.services { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.services-side { flex: 1 1 min(26.25rem, 100%); min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; }
+.service {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1rem;
+	padding: clamp(1.75rem, 2.8vw, 2.5rem);
+	background: var(--sand);
+}
+.service h3 { font-size: clamp(1.75rem, 2.4vw, 2.125rem); }
+.service p { max-width: 35rem; }
+.price-unit { font-size: 1.5rem; font-weight: 600; color: var(--rust); }
+
+.service-main {
+	--ground: var(--night);
+	--ink: var(--ivory);
+	flex: 1.4 1 min(32.5rem, 100%);
+	min-width: 0;
+	justify-content: space-between;
+	gap: 3rem;
+	padding: clamp(1.75rem, 4vw, 3.5rem);
+	background: var(--ground);
+	color: var(--ink);
+}
+.service-main > div { display: flex; flex-direction: column; gap: 1.25rem; }
+.service-main h3 { font-size: clamp(2.125rem, 3.6vw, 3.25rem); }
+.service-main div p { max-width: 32.5rem; font-size: clamp(1.25rem, 1.6vw, 1.4375rem); }
+.service-main .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; }
+.price-amount { font-size: clamp(6rem, 12vw, 11rem); line-height: 1; font-weight: 600; letter-spacing: -.04em; }
+.service-main .price-unit { font-size: 1.75rem; color: var(--amber); }

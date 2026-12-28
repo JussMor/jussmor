@@ -2,6 +2,7 @@
 title: "Data Lakehouse 101: A Simple Guide for 12-Year-Olds!"
 description: An easy-to-understand guide to data lakehouses, explaining how they combine the flexibility of data lakes with the organization of data warehouses.
 date: 2025-09-16
+topic: tech
 tags:
   - data
   - analytics

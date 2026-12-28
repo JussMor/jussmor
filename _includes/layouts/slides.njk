@@ -13,10 +13,7 @@
 		<meta property="og:description" content="{{ description or metadata.description }}">
 		<meta property="og:url" content="{{ page.url | absoluteUrl(metadata.url) }}">
 		<meta property="og:type" content="website">
-		{% if metadata.socialImage %}
-			<meta property="og:image" content="{{ metadata.socialImage }}">
-			<meta name="twitter:card" content="summary_large_image">
-		{% endif %}
+		{% include "social-meta.njk" %}
 
 		<script eleventy:ignore>
 			(function () {
@@ -30,7 +27,7 @@
 		</script>
 
 		<style eleventy:ignore>
-			{% include "css/index.css" %}
+			{% include "css/deck-base.css" %}
 			{% include "css/slides.css" %}
 		</style>
 	</head>

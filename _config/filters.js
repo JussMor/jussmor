@@ -1,4 +1,5 @@
 import { DateTime } from "luxon";
+import topics from "../_data/topics.js";
 
 export default function(eleventyConfig) {
 	eleventyConfig.addFilter("readableDate", (dateObj, format, zone) => {
@@ -39,5 +40,33 @@ export default function(eleventyConfig) {
 
 	eleventyConfig.addFilter("sortAlphabetically", strings =>
 		(strings || []).sort((b, a) => b.localeCompare(a))
+	);
+
+	// Posts of one topic, in the order given
+	eleventyConfig.addFilter("byTopic", (posts, slug) =>
+		(posts || []).filter(post => post.data.topic === slug)
+	);
+
+	eleventyConfig.addFilter("topicLabel", slug =>
+		topics.find(topic => topic.slug === slug)?.label
+	);
+
+	// [{ year, posts }], keeping the order given
+	eleventyConfig.addFilter("groupByYear", posts => {
+		const years = new Map();
+		for(const post of posts || []) {
+			const year = post.date.getUTCFullYear();
+			if(!years.has(year)) years.set(year, []);
+			years.get(year).push(post);
+		}
+		return Array.from(years, ([year, posts]) => ({ year, posts }));
+	});
+
+	eleventyConfig.addFilter("withoutUrl", (posts, url) =>
+		(posts || []).filter(post => post.url !== url)
+	);
+
+	eleventyConfig.addFilter("firstSentence", text =>
+		(text || "").match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text
 	);
 };

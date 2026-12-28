@@ -6,6 +6,7 @@ import pluginSyntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import siteMeta from "./_data/metadata.js";
 
 import pluginFilters from "./_config/filters.js";
+import { irisFrame } from "./_config/living-iris.js";
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {
@@ -116,6 +117,30 @@ export default async function(eleventyConfig) {
 
 	eleventyConfig.addShortcode("currentBuildDate", () => {
 		return (new Date()).toISOString();
+	});
+
+	eleventyConfig.addShortcode("currentYear", () => String(new Date().getUTCFullYear()));
+
+	// The still frame of the living iris, drawn at build time so it shows
+	// before (or without) JavaScript and under reduced motion.
+	eleventyConfig.addShortcode("livingIris", () => {
+		const f = irisFrame(null, -0.34, -0.38);
+		return `<svg class="living-iris" data-living-iris role="img" aria-label="An iris whose rays move like music" viewBox="0 0 1000 1000">
+	<defs><clipPath id="iris-lid"><path data-lid d="${f.lid}"></path></clipPath></defs>
+	<g clip-path="url(#iris-lid)">
+		<path data-inner d="${f.inner}" stroke="var(--amber)" stroke-width="13.6" stroke-linecap="round" fill="none"></path>
+		<path data-outer d="${f.outer}" stroke="var(--green)" stroke-width="18.4" stroke-linecap="round" fill="none"></path>
+		<circle data-pupil cx="500" cy="500" r="${f.pupil}" fill="var(--pupil)"></circle>
+		<circle data-glint cx="${f.glintX}" cy="${f.glintY}" r="24" fill="var(--ivory)"></circle>
+	</g>
+	<path data-blink d="${f.line}" fill="none" stroke="var(--ivory)" stroke-width="20" stroke-linecap="round" opacity="0"></path>
+</svg>`;
+	});
+
+	// Wide tables scroll inside their own box on small screens
+	eleventyConfig.amendLibrary("md", md => {
+		md.renderer.rules.table_open = () => '<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>\n';
+		md.renderer.rules.table_close = () => '</table></div>\n';
 	});
 
 	// Features to make your build faster (when you need them)

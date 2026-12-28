@@ -2,6 +2,7 @@
 title: Which Data Pipeline Wins? ETL vs. ELT
 description: A clear comparison between ETL and ELT pipelines, their differences, advantages, and when to use each in modern data architectures.
 date: 2025-09-09
+topic: tech
 tags:
   - data
   - pipelines

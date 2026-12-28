@@ -2,6 +2,7 @@
 title: "Learn Docker in the AI Era: Essential Commands & Cheat Sheet"
 description: Master Docker's most important commands for AI and DevOps. Learn how containers power modern apps, explore advanced concepts, and download the Docker Cheat Sheet to boost your workflow.
 date: 2025-08-26
+topic: ai
 tags:
   - docker
   - devops

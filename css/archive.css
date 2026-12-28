@@ -1,0 +1,29 @@
+/* ── Archive ──────────────────────────────────────────────── */
+.archive-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 4rem; }
+.page.archive h1 { font-size: clamp(4.5rem, 12vw, 11rem); }
+.archive-filters { display: flex; flex-wrap: wrap; gap: .75rem; }
+.archive-filters button {
+	min-height: 3.25rem;
+	padding: 0 1.5rem;
+	border: 0;
+	border-radius: 1.625rem;
+	background: var(--stone);
+	color: var(--ivory);
+	font: 600 1.25rem/1 var(--font-family);
+	cursor: pointer;
+}
+.archive-filters button[aria-pressed="true"] { background: var(--ivory); color: var(--night); }
+.archive-filters .topic-ai[aria-pressed="true"],
+.archive-filters .topic-society[aria-pressed="true"] { background: var(--ground); }
+.archive-filters button:focus-visible { outline-color: var(--ivory); }
+
+.archive-year { display: flex; flex-wrap: wrap; gap: .5rem 4rem; }
+.archive-year h2 {
+	flex: 1 1 10rem;
+	padding-top: 1.625rem;
+	font-size: clamp(2rem, 3vw, 2.75rem);
+	line-height: 1.1;
+	letter-spacing: -.02em;
+	color: var(--green);
+}
+.archive-year .post-rows { flex: 7 1 min(40rem, 100%); min-width: 0; }

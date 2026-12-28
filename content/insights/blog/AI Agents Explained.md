@@ -2,6 +2,7 @@
 title: "AI Agents Explained: From Monolithic Models to Your Digital Co-Pilots"
 description: Learn how AI agents evolve from single language models to modular, autonomous systems capable of reasoning, tool usage, and memory.
 date: 2025-10-07
+topic: ai
 tags:
   - ai
   - rag
@@ -19,8 +20,10 @@ Traditional language models like ChatGPT are **monolithic**: trained on massive 
 Compound AI systems combine a model with databases, APIs, and verification modules. For example, a compound system can query a company’s vacation policy database to provide a precise answer:  
 _"Maya, you have 10 vacation days left."_
 
-**Key Takeaway:**  
-**Compound systems = Model + Data + Verification.**
+<aside class="takeaway">
+<span>Key takeaway</span>
+<p>Compound systems = Model + Data + Verification.</p>
+</aside>
 
 ## RAG Systems: Retrieval Augmented Generation
 

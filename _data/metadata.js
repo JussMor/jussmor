@@ -1,9 +1,15 @@
 export default {
-	title: "JussMor's Blog",
+	title: "Junior Moreira",
 	url: "https://www.jussmor.com/",
 	language: "en",
-	description: "I am writing about my experiences as a naval navel-gazer.",
-	socialImage: "https://photos.jussmor.com/insights/TRUSTEDSOFTWARE.jpg",
+	description: "9+ years shipping scalable systems across FinTech and E-commerce. React, NestJS, Python — built for production.",
+	// Link preview for pages without an image of their own. Drawn by scripts/social-image.js
+	socialImage: {
+		url: "/img/social.png",
+		width: 1200,
+		height: 630,
+		alt: "Junior Moreira, beside an iris with amber and green rays"
+	},
 	calendarUrl: "https://cal.com/everfaz/book-your-power-up",
 	author: {
 		name: "Junior Moreira",

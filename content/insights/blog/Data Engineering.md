@@ -2,6 +2,7 @@
 title: What is Data Engineering?
 description: A clear guide to data engineering, explaining its origins, purpose, and how it powers modern data-driven organizations.
 date: 2025-10-14
+topic: tech
 tags:
   - analytics
   - cloud
