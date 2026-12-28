@@ -29,7 +29,7 @@ const postsPerTopic = 4;
 			<a class="topic-label" href="/insights/blog/?topic={{ latest.data.topic }}">{{ latest.data.topic | topicLabel }}</a>
 			<span>Latest post, <time datetime="{{ latest.date | htmlDateString }}">{{ latest.date | readableDate("dd LLL yyyy") }}</time></span>
 		</div>
-		<h2>{{ latest.data.title }}</h2>
+		<h2 data-post-title="{{ latest.url }}">{{ latest.data.title }}</h2>
 		<p>{{ latest.data.description }}</p>
 		<a class="btn" href="{{ latest.url }}">Read the post</a>
 	</div>
@@ -52,7 +52,7 @@ const postsPerTopic = 4;
 		<ul>
 			{%- for post in posts %}
 			<li>
-				<a href="{{ post.url }}">{{ post.data.title }}</a>
+				<a href="{{ post.url }}" data-post-title="{{ post.url }}">{{ post.data.title }}</a>
 				{# A short column has room for a line about each post #}
 				{%- if posts.length < 3 and post.data.description %}
 				<p>{{ post.data.description | firstSentence }}</p>

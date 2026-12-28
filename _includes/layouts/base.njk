@@ -27,31 +27,22 @@
 		{% include "social-meta.njk" %}
 		{% endif %}
 
-		{# Direction of cross-page view transitions. This has to run in the head:
-		   `pagereveal` fires before deferred scripts do. #}
+		{# The first paint waits for the whole page, so a transition finds everything it pairs #}
+		<link rel="expect" href="#footer" blocking="render">
 		<script eleventy:ignore>
-			(function () {
-				function navOrder(url) {
-					if (!url) return 0;
-					if (url.indexOf('/about/') !== -1) return 3;
-					if (/\/(insights|blog|tags)\//.test(url)) return 2;
-					return 1;
-				}
-				function setDirection(transition, fromUrl, toUrl) {
-					var from = navOrder(fromUrl), to = navOrder(toUrl);
-					if (to > from) transition.types.add('forward');
-					else if (to < from) transition.types.add('backward');
-				}
-				window.addEventListener('pageswap', function (e) {
-					if (!e.viewTransition || !e.activation) return;
-					setDirection(e.viewTransition, e.activation.from && e.activation.from.url, e.activation.entry && e.activation.entry.url);
-				});
-				window.addEventListener('pagereveal', function (e) {
-					var act = window.navigation && navigation.activation;
-					if (!e.viewTransition || !act) return;
-					setDirection(e.viewTransition, act.from && act.from.url, location.href);
-				});
-			})();
+			{% include "_includes/view-transitions.js" %}
+		</script>
+		{# Fetches a page while its link is hovered. Browsers without support ignore this #}
+		<script type="speculationrules" eleventy:ignore>
+			{
+				"prefetch": [{
+					"where": { "and": [
+						{ "href_matches": "/*" },
+						{ "not": { "href_matches": "/feed/*" } }
+					] },
+					"eagerness": "moderate"
+				}]
+			}
 		</script>
 
 		<style>

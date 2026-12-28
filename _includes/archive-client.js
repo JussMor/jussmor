@@ -18,10 +18,20 @@
 		return topic;
 	}
 
+	// Glides the rows into place where the browser can; see css/archive.css
+	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const canGlide = "ViewTransition" in window && "types" in ViewTransition.prototype;
+	function filter(topic) {
+		if (!canGlide || reduced.matches) return show(topic);
+		const glide = document.startViewTransition({ update: () => { show(topic); }, types: ["filter"] });
+		glide.ready.catch(() => {}); // a quick second click skips the first glide
+	}
+
 	group.addEventListener("click", (e) => {
 		const button = e.target.closest("[data-filter]");
 		if (!button) return;
-		const topic = show(button.dataset.filter);
+		const topic = button.dataset.filter;
+		filter(topic);
 		const url = new URL(location.href);
 		if (topic === "all") url.searchParams.delete("topic");
 		else url.searchParams.set("topic", topic);

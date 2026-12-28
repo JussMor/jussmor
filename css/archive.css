@@ -27,3 +27,14 @@
 	color: var(--green);
 }
 .archive-year .post-rows { flex: 7 1 min(40rem, 100%); min-width: 0; }
+
+/* Filtering: rows that stay glide to their new place, the others fade */
+html:active-view-transition-type(filter) {
+	& .post-row, & .archive-year h2 { view-transition-name: match-element; view-transition-class: row; }
+	& .site-footer { view-transition-name: footer; }
+	&::view-transition-old(root) { display: none; }
+	&::view-transition-new(root) { animation: none; }
+	&::view-transition-group(.row), &::view-transition-group(footer) { animation-duration: 380ms; animation-timing-function: var(--glide); }
+	&::view-transition-old(.row):only-child { animation: 140ms ease-out both vt-fade-out; }
+	&::view-transition-new(.row):only-child { animation: 220ms 140ms ease-out both vt-fade-in; }
+}

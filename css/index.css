@@ -100,8 +100,9 @@
 	@view-transition { navigation: auto; }
 }
 
-/* The header is identical on every page: freeze it */
+/* The header is identical on every page: freeze it, above everything that moves */
 .site-header { view-transition-name: site-nav; }
+::view-transition-group(site-nav) { z-index: 1; }
 ::view-transition-old(site-nav),
 ::view-transition-new(site-nav) { animation: none; mix-blend-mode: normal; }
 
@@ -116,6 +117,38 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 @keyframes vt-up-in    { from { opacity: 0; transform: translateY(14px);  } }
 @keyframes vt-left-in  { from { opacity: 0; transform: translateX(24px);  } }
 @keyframes vt-right-in { from { opacity: 0; transform: translateX(-24px); } }
+
+::view-transition { pointer-events: none; } /* the next click never has to wait */
+
+/* One calm curve for everything that travels: soft start, soft stop, no bounce */
+:root { --glide: cubic-bezier(.45, 0, .35, 1); }
+
+/* A post's title grows from its link into the post's header. The two wrap
+   differently, so each keeps its shape and scales by font size (--title-ratio,
+   set in view-transitions.js) while the group carries it across. */
+.post-header h1 { view-transition-name: post-title; }
+::view-transition-group(post-title),
+::view-transition-group(iris) { animation-duration: 440ms; animation-timing-function: var(--glide); }
+::view-transition-old(post-title),
+::view-transition-new(post-title) { width: auto; height: auto; transform-origin: 0 0; mix-blend-mode: normal; }
+::view-transition-old(post-title) { animation: 440ms var(--glide) both title-grow-out, 100ms 40ms linear both vt-fade-out; }
+::view-transition-new(post-title) { animation: 440ms var(--glide) both title-grow-in, 100ms 40ms linear both vt-fade-in; }
+@keyframes title-grow-out { to   { transform: scale(calc(1 / var(--title-ratio, 1))); } }
+@keyframes title-grow-in  { from { transform: scale(var(--title-ratio, 1)); } }
+
+/* The iris: home, topic or post eye, or the ring around the portrait */
+.post-header .iris-looking, .about-hero .portrait { view-transition-name: iris; }
+
+/* With nothing to pair with, a title fades and an iris opens or closes */
+::view-transition-old(post-title):only-child { animation: 140ms ease-out both vt-fade-out; }
+::view-transition-new(post-title):only-child { animation: 260ms ease-out both vt-up-in; }
+::view-transition-old(iris):only-child { animation: 220ms ease-out both iris-close; }
+::view-transition-new(iris):only-child { animation: 440ms var(--glide) both iris-open; }
+@keyframes iris-open  { from { opacity: 0; transform: scale(.88); } }
+@keyframes iris-close { to   { opacity: 0; transform: scale(.94); } }
+
+@keyframes vt-fade-in  { from { opacity: 0; } }
+@keyframes vt-fade-out { to   { opacity: 0; } }
 
 /* ── Base ─────────────────────────────────────────────────── */
 *, ::before, ::after { box-sizing: border-box; }
