@@ -54,7 +54,10 @@
 	--font-family: 'Inter Tight', 'Inter Tight Fallback', 'Helvetica Neue', Arial, sans-serif;
 	--font-family-monospace: Consolas, Menlo, Monaco, 'Andale Mono WT', monospace;
 
-	--gutter: clamp(1.25rem, 5vw, 4.5rem);
+	/* Past 90rem the page stops growing: the gutters take the extra room,
+	   so content stays together on wide or zoomed-out windows. */
+	--page:   90rem;
+	--gutter: max(clamp(1.25rem, 5vw, 4.5rem), calc(50% - var(--page) / 2 + 4.5rem));
 	--band:   clamp(4rem, 7vw, 7rem);
 
 	/* What sits on the current ground. Bands and topics override these. */

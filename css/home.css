@@ -17,9 +17,14 @@
 }
 .hero-text .wordmark { width: min(100%, 41.25rem); }
 .hero-lead { max-width: 35rem; font-size: clamp(1.3125rem, 1.9vw, 1.6875rem); line-height: 1.45; text-wrap: pretty; }
-/* The iris runs off the right edge */
+/* The iris runs off the right edge. Between 90 and 120rem, where the edge moves
+   away from it, it eases back in line with the page. */
 .hero-iris { flex: 1 1 min(26.25rem, 100%); min-width: 0; }
-.hero-iris > div { width: max(100%, 64vw); margin: -5vw 0; }
+.hero-iris > div {
+	width: max(100%, min(64vw, max(50rem, 57.6rem - (100vw - 90rem) * .253)));
+	margin: max(-5vw, -4.5rem) 0;
+	margin-left: clamp(-6.85rem, (90rem - 100vw) * .228, 0rem);
+}
 .living-iris { width: 100%; height: auto; aspect-ratio: 1; overflow: visible; }
 
 .latest {
@@ -47,7 +52,7 @@
 .topics-intro > div { flex: 1 1 min(26.25rem, 100%); min-width: 0; max-width: 47.5rem; }
 .waltz { width: 100%; height: auto; }
 
-.topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22.5rem, 100%), 1fr)); }
+.topics { max-width: var(--page); margin-inline: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22.5rem, 100%), 1fr)); }
 .topic-column {
 	display: flex;
 	flex-direction: column;

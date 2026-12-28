@@ -19,7 +19,12 @@
 }
 .post-header h1 { font-size: clamp(2.75rem, 5.8vw, 5.25rem); }
 .post-header-iris { flex: 1 1 min(20rem, 100%); min-width: 0; }
-.post-header-iris > div { width: max(100%, 46vw); margin: -4vw 0; }
+/* Runs off the right edge, then eases back in line past 90rem, as on the home page */
+.post-header-iris > div {
+	width: max(100%, min(46vw, max(33rem, 41.4rem - (100vw - 90rem) * .28)));
+	margin: max(-4vw, -3.6rem) 0;
+	margin-left: clamp(-5rem, (90rem - 100vw) * .167, 0rem);
+}
 .iris-looking { width: 100%; height: auto; overflow: visible; }
 
 /* ── Post body ────────────────────────────────────────────── */
