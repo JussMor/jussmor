@@ -2,7 +2,7 @@ export default {
 	title: "Junior Moreira",
 	url: "https://www.jussmor.com/",
 	language: "en",
-	description: "9+ years shipping scalable systems across FinTech and E-commerce. React, NestJS, Python — built for production.",
+	description: "AI engineer with 9+ years in software. I add LLM features, agents, and automations to healthcare and startup products.",
 	// Link preview for pages without an image of their own. Drawn by scripts/social-image.js
 	socialImage: {
 		url: "/img/social.png",

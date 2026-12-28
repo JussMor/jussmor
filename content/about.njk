@@ -3,27 +3,36 @@ const eleventyNavigation = {
   key: "About",
   order: 3
 };
-const title = "About / Work with Junior";
-const description = "Full‑stack engineer: frontend, cloud, AI, education. Book 1:1 sessions or career support.";
+const title = "AI Engineer for Healthcare and Startups";
+const description = "Hire Junior Moreira to build LLM features, AI agents, and automations. 9+ years of full-stack work in healthcare, FinTech, and e-commerce.";
 const expertise = [
-  "Frontend Platforms (React, Qwik, SvelteKit)",
-  "Design Systems & Server-Driven UI",
-  "Cloud & Edge (AWS, Cloudflare)",
-  "AI & LLM Integration",
-  "Monorepos (Nx)",
-  "APIs & FastAPI",
+  "LLM Features Inside Products",
+  "AI Agents & Automations",
+  "AI-Assisted Development",
+  "React, Next.js & TypeScript",
+  "Node.js, NestJS & Python (FastAPI)",
+  "PostgreSQL, MongoDB & Redis",
+  "AWS & Cloudflare",
   "Performance & Observability",
-  "Developer Experience Tooling",
 ];
 const experience = [
   {
+    company: "Everfaz",
+    period: "2025–Present",
+    role: "Founder · Remote (US clients)",
+    work: [
+      "Deliver custom software features directly to U.S. clients.",
+      "Build for hiring (ATS), education, and healthcare platforms, including systems that handle healthcare data.",
+    ],
+  },
+  {
     company: "Everbetter Medicine",
-    period: "2025–2026",
+    period: "2025–Present",
     role: "Senior Front-End Engineer · Remote (US)",
     work: [
       "Led frontend for a mobile-first healthcare platform using React, TypeScript, and AWS.",
+      "Added AI-assisted recommendations that personalize the experience, through external API integration.",
       "Built patient dashboards and account management with React, REST APIs, and responsive UI patterns.",
-      "Integrated AI-assisted recommendations and third-party APIs via external API integration.",
       "Improved mobile performance with lazy loading, reusable hooks, and optimized rendering.",
     ],
   },
@@ -61,17 +70,125 @@ const experience = [
     ],
   },
 ];
+const commitment = [
+  {
+    company: "La Concordia, Ecuador",
+    period: "2026",
+    role: "Candidate for Mayor",
+    party: { name: "Partido Social Cristiano (Lista 6)", url: "https://www.la6.org/" },
+    link: { text: "See the campaign (in Spanish)", url: "https://www.juniormoreira.com/" },
+    work: [
+      "Ran for mayor of my city while working remotely as a software engineer.",
+      "Published six proposals covering water, safety, jobs, care, the environment, and public spending.",
+      "Set out a 100-day plan with dated steps and a public progress report.",
+    ],
+  },
+  {
+    company: "Hult Prize",
+    period: "2018",
+    role: "Regional Finalist · Boston, US",
+    work: [
+      "Reached the regional finals of a global student competition for social enterprises.",
+    ],
+  },
+];
 ---
 <section class="about-hero">
 	<div class="about-hero-text">
 		<h1>Hi, I'm Junior Moreira.</h1>
-		<p>Product-focused full-stack engineer specializing in frontend architecture, cloud platforms, AI integrations, and developer education. I help teams move faster with clean systems, strong DX, and scalable foundations.</p>
+		<p>I build AI features people can use at work: LLM features inside products, agents that handle multi-step tasks, and automations that remove repetitive work. Behind them are 9+ years of full-stack engineering in healthcare, FinTech, and e-commerce.</p>
 		<div class="actions">
-			{% if metadata.calendarUrl %}<a class="btn" href="{{ metadata.calendarUrl }}">Book a Power Up</a>{% endif %}
-			<span class="note">Based in Ecuador · Open to U.S. remote roles</span>
+			{% if metadata.calendarUrl %}<a class="btn" href="{{ metadata.calendarUrl }}">Book a call</a>{% endif %}
+			<a class="text-link" href="#services">See services</a>
+			<span class="note">Based in Ecuador · Working remotely with U.S. teams</span>
 		</div>
 	</div>
 	{% set eager = true %}{% include "portrait.njk" %}
+</section>
+
+{% macro timeline(entries) %}
+	<div class="timeline">
+		{%- for job in entries %}
+		<article class="job">
+			<div class="job-about">
+				<h3>{{ job.company }}</h3>
+				<span>{{ job.role }}</span>
+				{%- if job.party %}
+				<a href="{{ job.party.url }}">{{ job.party.name }}</a>
+				{%- endif %}
+				<span class="job-period">{{ job.period }}</span>
+			</div>
+			<div class="job-work">
+				<ul>
+					{%- for line in job.work %}
+					<li>{{ line }}</li>
+					{%- endfor %}
+				</ul>
+				{%- if job.link %}
+				<a class="text-link" href="{{ job.link.url }}">{{ job.link.text }}</a>
+				{%- endif %}
+			</div>
+		</article>
+		{%- endfor %}
+	</div>
+{% endmacro %}
+
+<section class="about-band band-ivory" id="services">
+	<div class="services-head">
+		<h2>Work With Me</h2>
+		<p>Start with a project or a one-hour call. Calls and packs are paid securely through Stripe.</p>
+	</div>
+	<div class="services">
+		<article class="service service-main">
+			<div>
+				<h3>AI Feature Build</h3>
+				<p>For startups and product teams that want AI inside the product they already have. I scope one useful feature, build it, and connect it to your app and data.</p>
+				<ul>
+					<li>LLM features: chat, summaries, recommendations, data extraction</li>
+					<li>Agents that use your tools to finish multi-step tasks</li>
+					<li>Automations that take over repetitive work</li>
+				</ul>
+			</div>
+			<p class="price"><span class="price-unit">Custom quote</span></p>
+			<a class="btn" href="mailto:contact@jussmor.com?subject=AI%20Feature%20Build">Start a project</a>
+		</article>
+		<div class="services-side">
+			<article class="service">
+				<h3>AI for Healthcare</h3>
+				<span class="price-unit">Custom quote</span>
+				<p>AI features and automations for health products, planned around patient privacy and human review. I have worked on a healthcare platform since 2025.</p>
+				<a class="text-link" href="mailto:contact@jussmor.com?subject=AI%20for%20Healthcare">Discuss your project</a>
+			</article>
+			<article class="service">
+				<h3>Hire Me</h3>
+				<span class="price-unit">Contract or full-time</span>
+				<p>Open to remote AI engineer and senior full-stack roles with U.S. teams.</p>
+				<a class="text-link" href="https://www.linkedin.com/in/jussmor/">See my LinkedIn</a>
+			</article>
+		</div>
+		<article class="service">
+			<h3>1:1 Engineering Call</h3>
+			<span class="price-unit">60 min ($35)</span>
+			<p>Bring an AI idea, an architecture question, or a tough bug. Leave with a clear next step.</p>
+			<a class="text-link" href="https://buy.stripe.com/cNi28q8d364B32m1Kv43S00">Book 1 hour</a>
+		</article>
+		<article class="service">
+			<h3>Career Support Pack</h3>
+			<span class="price-unit">2 × 50 min ($50)</span>
+			<p>Two sessions on positioning, portfolio or code review, and a roadmap. Made for career changes and leveling up.</p>
+			<a class="text-link" href="https://buy.stripe.com/3cI5kCeBr3Wt7iC0Gr43S01">Reserve pack</a>
+		</article>
+	</div>
+</section>
+
+<section class="about-band">
+	<h2>Experience</h2>
+	{{ timeline(experience) }}
+</section>
+
+<section class="about-band about-band-next" id="social-commitment">
+	<h2>Social Commitment</h2>
+	{{ timeline(commitment) }}
 </section>
 
 <section class="about-band band-ivory">
@@ -81,57 +198,6 @@ const experience = [
 		<li>{{ item }}</li>
 		{%- endfor %}
 	</ul>
-</section>
-
-<section class="about-band">
-	<h2>Experience</h2>
-	<div class="timeline">
-		{%- for job in experience %}
-		<article class="job">
-			<div class="job-about">
-				<h3>{{ job.company }}</h3>
-				<span>{{ job.role }}</span>
-				<span class="job-period">{{ job.period }}</span>
-			</div>
-			<ul>
-				{%- for line in job.work %}
-				<li>{{ line }}</li>
-				{%- endfor %}
-			</ul>
-		</article>
-		{%- endfor %}
-	</div>
-</section>
-
-<section class="about-band band-ivory" id="services">
-	<div class="services-head">
-		<h2>Work With Me</h2>
-		<p>I offer focused sessions for engineers, founders, and teams. Secure checkout is handled via Stripe.</p>
-	</div>
-	<div class="services">
-		<article class="service service-main">
-			<div>
-				<h3>1:1 Engineering Call</h3>
-				<p>Architecture review, career guidance, or debugging a tough problem. You bring context—leave with a clear path.</p>
-			</div>
-			<p class="price"><span class="price-amount">$35</span> <span class="price-unit">60 min</span></p>
-			<a class="btn" href="https://buy.stripe.com/cNi28q8d364B32m1Kv43S00">Book 1 hour</a>
-		</article>
-		<div class="services-side">
-			<article class="service">
-				<h3>Career Support Pack</h3>
-				<span class="price-unit">2 × 50 min ($50)</span>
-				<p>Two deep sessions: positioning, portfolio/code review, roadmap &amp; accountability. Ideal for transitions or leveling up.</p>
-				<a class="text-link" href="https://buy.stripe.com/3cI5kCeBr3Wt7iC0Gr43S01">Reserve pack</a>
-			</article>
-			<article class="service">
-				<h3>Team Advisory (Inquiry)</h3>
-				<span class="price-unit">Custom</span>
-				<p>Need help with monorepo strategy, DX tooling, or AI integration? I can embed short-term to accelerate delivery.</p>
-				<a class="text-link" href="mailto:contact@jussmor.com?subject=Team%20Advisory%20Inquiry">Start conversation</a>
-			</article>
-		</div>
-	</div>
 </section>
 
 <style>{% include "css/about.css" %}</style>
