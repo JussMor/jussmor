@@ -10,7 +10,7 @@ export default function(data) {
 	// Validate `draft` and `topic` front matter. Every post needs a topic:
 	// the home page, the archive and the post header are all built from it.
 	let result = z.object({
-		draft: z.boolean().or(z.undefined()),
+		draft: z.boolean().optional(),
 		topic: isPost ? topic : topic.optional(),
 	}).safeParse(data);
 
